@@ -1,9 +1,9 @@
 /*
 * File: Toga.java
-* Author: Sallai András
+* Author: Zsitnyák Ádám
 * Copyright: 2026, Sallai András
 * Group: szit.hu
-* Date: 2026-03-03
+* Date: 2026-03-09
 * Github: https://github.com/oktatrefakt/
 * Licenc: MIT
 */
@@ -12,43 +12,47 @@ package com.example;
 
 import java.util.Scanner;
 
-/*
-A Toga bekéri egy ingatlan 3 adatát. 
-Település (city), cím (address), irányítószáma (zip) */
 public class Toga {
-    /*
-    A sim végzi a bekérést:
-    */
+    
+    private final Scanner scanner;
+    
+    public Toga() {
+        this.scanner = new Scanner(System.in);
+    }
+    
+   
     public void sim() {
-        /*
-        A try(){} szerkezet catch ág nélkül
-        csak arra való, hogy a sima zárójelben () 
-        megnyitott objektum, a {} blokk végére
-        automatikusan bezárja.  */
-        try(Scanner u = new Scanner(System.in)){
-            System.out.print("Ingatlan települése: ");
-            //Ingatlan települése az s változóban
-            String s = u.nextLine();
-            System.out.print("Ingatlan címe: ");
-            //Ingatlan címe az l változóban
-            String l = u.nextLine();
-            System.out.print("Ingatlan irányítószáma: ");
-            //Ingatlan irányítószáma az p változóban van
-            String p = u.nextLine();
+        try {
+            String city = readCity();
+            String address = readAddress();
+            int zipCode = readZipCode();
             
-            /*
-            A Tal osztályból t objektum az adatokat tartalmazza.
-            */
-            Tal t = new Tal();
-            t.a = s;
-            t.b = l;
-            t.zip = Integer.parseInt(p);
+            Tal property = new Tal(city, address, zipCode);
             
-            //Kiírjuk a konzolra
-            System.out.println(t.a + " " + t.b + " " + t.zip);
-            //Kiírjuk fájlba is:
-            Fem.le(t.a + ":" + t.b + ":" + t.zip);
-
+            System.out.println(property.toString());
+            Fem.le(property.toFileFormat());
+            
+        } catch (Exception e) {
+            System.err.println("Error: " + e.getMessage());
+        } finally {
+            scanner.close();
         }
-    }   
+    }
+    
+    private String readCity() {
+        System.out.print("Ingatlan települése: ");
+        return scanner.nextLine();
+    }
+    
+    private String readAddress() {
+        System.out.print("Ingatlan címe: ");
+        return scanner.nextLine();
+    }
+    
+    private int readZipCode() {
+        System.out.print("Ingatlan irányítószáma: ");
+        String input = scanner.nextLine();
+        return Integer.parseInt(input);
+    }
 }
+
